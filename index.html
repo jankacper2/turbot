@@ -411,10 +411,28 @@
         flex-direction: column;
       }
 
+      /* Niższe kratki dni, żeby kalendarz i zegar zmieściły się na ekranie */
+      .cal-btn {
+        aspect-ratio: auto;
+        height: 44px;
+      }
+
       #clock {
         margin-top: auto;
         margin-bottom: auto;
         font-size: 46px;
+      }
+    }
+
+    /* Na telefonie 100vh liczy wysokość bez paska przeglądarki, więc dół ekranu
+       był ucinany. dvh to rzeczywiście widoczna wysokość (starsze przeglądarki
+       zostają przy 100vh z reguł powyżej). */
+    @supports (height: 100dvh) {
+      @media (max-width: 768px) {
+        .layout,
+        .col-cal,
+        .col-journal { height: calc(100dvh - 40px); min-height: calc(100dvh - 40px); }
+        .col-inner   { height: calc(100dvh - 40px - 30px); }
       }
     }
 
