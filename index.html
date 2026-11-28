@@ -429,6 +429,7 @@
        zostają przy 100vh z reguł powyżej). */
     @supports (height: 100dvh) {
       @media (max-width: 768px) {
+        html, body   { height: 100dvh; }
         .layout,
         .col-cal,
         .col-journal { height: calc(100dvh - 40px); min-height: calc(100dvh - 40px); }
